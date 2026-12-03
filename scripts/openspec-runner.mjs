@@ -4,7 +4,7 @@ import { accessSync, constants } from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 
-export const OPENSPEC_SUPPORTED_RANGE = '>=1.3.1 <2.0.0';
+export const OPENSPEC_SUPPORTED_RANGE = '>=1.3.1 <2.0.0 || 2.2.0 || 2.3.0';
 export const OPENSPEC_NODE_RANGE = '>=20.19.0';
 export const OPENSPEC_LATEST_REVIEWED_VERSION = '1.17.0';
 // npm-channel engine floor introduced by upstream OpenSpec 1.16.0. Diagnostics-only:
@@ -16,6 +16,7 @@ export const OPENSPEC_PACKAGE_NODE_SINCE = '1.16.0';
 const execFileAsync = promisify(execFileCallback);
 const OPENSPEC_MIN_VERSION = '1.3.1';
 const OPENSPEC_MAX_VERSION = '2.0.0';
+const OPENSPEC_PILOT_VERSIONS = new Set(['2.2.0', '2.3.0']);
 const NODE_MIN_VERSION = '20.19.0';
 const DEFAULT_MAX_BUFFER = 10 * 1024 * 1024;
 const WINDOWS_SCRIPT_EXTENSIONS = ['.cmd', '.bat'];
@@ -212,7 +213,8 @@ export async function detectOpenSpec(options = {}) {
     });
   }
 
-  const versionSupported = satisfiesGteLt(version, OPENSPEC_MIN_VERSION, OPENSPEC_MAX_VERSION);
+  const versionSupported = satisfiesGteLt(version, OPENSPEC_MIN_VERSION, OPENSPEC_MAX_VERSION)
+    || OPENSPEC_PILOT_VERSIONS.has(version);
   const errors = [];
 
   if (!nodeSupported) {
@@ -673,7 +675,8 @@ function createDetectionResult(overrides = {}) {
   // npm-channel engines marker (1.16.0+): diagnostics-only, additive, and derived
   // from the reported CLI version rather than the installed package manifest.
   const packageNodeMarkerApplies = versionSupported && satisfiesGte(version, OPENSPEC_PACKAGE_NODE_SINCE);
-  const packageFloorSemver = OPENSPEC_PACKAGE_NODE_FLOOR.replace(/^>=/, '');
+  const packageNodeFloor = OPENSPEC_PILOT_VERSIONS.has(version) ? '>=22.20.0' : OPENSPEC_PACKAGE_NODE_FLOOR;
+  const packageFloorSemver = packageNodeFloor.replace(/^>=/, '');
 
   return {
     available: overrides.available ?? false,
@@ -687,7 +690,7 @@ function createDetectionResult(overrides = {}) {
     requiresNode: OPENSPEC_NODE_RANGE,
     nodeVersion,
     nodeSupported,
-    packageRequiresNode: packageNodeMarkerApplies ? OPENSPEC_PACKAGE_NODE_FLOOR : null,
+    packageRequiresNode: packageNodeMarkerApplies ? packageNodeFloor : null,
     packageNodeSupported: packageNodeMarkerApplies ? satisfiesGte(nodeVersion, packageFloorSemver) : null,
     command: overrides.command ?? 'openspec',
     commandSource: overrides.commandSource ?? 'path',

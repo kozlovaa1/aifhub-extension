@@ -28,7 +28,7 @@ function writeConfig(rootDir) {
 
 describe('OpenSpec 1.17 cumulative reviewed baseline', () => {
   it('advances freshness to 1.17.0 while keeping the stable range, Node floor and prerelease exclusion', async () => {
-    assert.equal(OPENSPEC_SUPPORTED_RANGE, '>=1.3.1 <2.0.0');
+    assert.equal(OPENSPEC_SUPPORTED_RANGE, '>=1.3.1 <2.0.0 || 2.2.0 || 2.3.0');
     assert.equal(OPENSPEC_NODE_RANGE, '>=20.19.0');
     assert.equal(OPENSPEC_LATEST_REVIEWED_VERSION, '1.17.0');
     assert.equal(OPENSPEC_PACKAGE_NODE_FLOOR, '>=22.12.0');

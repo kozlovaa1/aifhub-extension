@@ -7,7 +7,7 @@ const repo = name => readFile(new URL(`../${name}`, import.meta.url), 'utf8');
 
 describe('OpenSpec 1.15 cumulative reviewed baseline', () => {
   it('keeps support and freshness independent across all seven checkpoints and runtime boundaries', async () => {
-    assert.equal(OPENSPEC_SUPPORTED_RANGE, '>=1.3.1 <2.0.0');
+    assert.equal(OPENSPEC_SUPPORTED_RANGE, '>=1.3.1 <2.0.0 || 2.2.0 || 2.3.0');
     assert.equal(OPENSPEC_NODE_RANGE, '>=20.19.0');
     assert.equal(OPENSPEC_LATEST_REVIEWED_VERSION, '1.17.0');
     for (const [version, nodeVersion, supported, outdated] of [
