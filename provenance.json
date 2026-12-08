@@ -1,10 +1,10 @@
 {
   "version": "1.8.3",
-  "released_at": "2026-12-08T08:40:19.026Z",
+  "released_at": "2026-12-08T09:00:17.818Z",
   "files": [
     {
       "path": "scripts/workflow-state-store.mjs",
-      "sha256": "597429ec5d8a77620503feff45223ed49c10f7c4d0f2917596ea53a6fc410a91"
+      "sha256": "36ee44b5dce770cccae25553f19f5a440e01baf47ce931e55126f37d385550fa"
     },
     {
       "path": "scripts/execution-state.mjs",
